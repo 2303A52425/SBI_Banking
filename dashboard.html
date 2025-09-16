@@ -1,0 +1,51 @@
+<!-- ========================= -->
+<!-- 2. dashboard.html -->
+<!-- ========================= -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Demo Bank — Dashboard</title>
+  <style>
+    body{font-family:Arial,sans-serif;background:#f4f7fb;margin:0;padding:20px}
+    .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+    .card{background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,0.1);margin-bottom:20px}
+    .balance{font-size:24px;font-weight:bold}
+    .tx{display:flex;justify-content:space-between;border-bottom:1px solid #f0f0f0;padding:8px 0}
+    button{padding:6px 10px;border:none;border-radius:6px;background:#0f62fe;color:#fff;cursor:pointer}
+  </style>
+</head>
+<body>
+  <div class="top">
+    <h2>Welcome, <span id="user"></span></h2>
+    <button onclick="logout()">Logout</button>
+  </div>
+  <div class="card">
+    <div>Available Balance</div>
+    <div class="balance" id="balance">₹ 0.00</div>
+  </div>
+  <div class="card">
+    <h3>Recent Transactions</h3>
+    <div id="transactions"></div>
+  </div>
+  <button onclick="window.location.href='statements.html'">View Bank Statements</button>
+
+  <script>
+    const user=localStorage.getItem('demo_user');
+    if(!user) window.location.href='login.html';
+    document.getElementById('user').textContent=user;
+    const demoData={alice:{balance:45200.75,tx:[{desc:'Salary',amt:50000,type:'credit'},{desc:'Shopping',amt:3200,type:'debit'}]},bob:{balance:12890,tx:[{desc:'Freelance',amt:15000,type:'credit'},{desc:'Groceries',amt:2345,type:'debit'}]}};
+    const profile=demoData[user];
+    document.getElementById('balance').textContent='₹ '+profile.balance.toLocaleString('en-IN');
+    const txDiv=document.getElementById('transactions');
+    profile.tx.forEach(t=>{
+      const d=document.createElement('div');
+      d.className='tx';
+      d.innerHTML=`<span>${t.desc}</span><span>${t.type==='credit'?'+':'-'} ₹ ${t.amt}</span>`;
+      txDiv.appendChild(d);
+    });
+    function logout(){localStorage.removeItem('demo_user');window.location.href='login.html'}
+  </script>
+</body>
+</html>

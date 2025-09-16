@@ -1,0 +1,41 @@
+<!-- ========================= -->
+<!-- 3. statements.html -->
+<!-- ========================= -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Demo Bank — Bank Statements</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f7fb;margin:0;padding:20px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,0.1)}
+th,td{padding:10px;text-align:left;border-bottom:1px solid #f0f0f0}
+th{background:#eef4ff}
+button{margin-top:20px;padding:10px 14px;background:#0f62fe;color:#fff;border:none;border-radius:6px;cursor:pointer}
+</style>
+</head>
+<body>
+<h2>Bank Statement</h2>
+<table>
+<thead>
+<tr><th>Date</th><th>Description</th><th>Type</th><th>Amount</th></tr>
+</thead>
+<tbody id="statementBody"></tbody>
+</table>
+<button onclick="window.location.href='dashboard.html'">Back to Dashboard</button>
+
+
+<script>
+const user=localStorage.getItem('demo_user');
+if(!user) window.location.href='login.html';
+const demoData={alice:[{date:'2025-09-01',desc:'Salary',type:'credit',amt:50000},{date:'2025-09-02',desc:'Amazon',type:'debit',amt:3200}],bob:[{date:'2025-08-28',desc:'Freelance',type:'credit',amt:15000},{date:'2025-08-29',desc:'Groceries',type:'debit',amt:2345}]};
+const body=document.getElementById('statementBody');
+demoData[user].forEach(row=>{
+const tr=document.createElement('tr');
+tr.innerHTML=`<td>${row.date}</td><td>${row.desc}</td><td>${row.type}</td><td>₹ ${row.amt}</td>`;
+body.appendChild(tr);
+});
+</script>
+</body>
+</html>
